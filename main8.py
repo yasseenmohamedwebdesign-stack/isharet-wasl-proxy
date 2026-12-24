@@ -53,16 +53,17 @@ async def translate_video(request: Request):
 
         # 3. إرسال الفيديو للنموذج مع توجيه الترجمة بالعربية الفصحى
         prompt = (
-            "أنت مترجم لغة إشارة في تطبيق إشارة وصل. "
-            "شاهد حركة اليد وتعبيرات الفيديو بدقة، واكتب معنى إشارة اليد "
-            "باللغة العربية الفصحى في كلمة واحدة أو جملة قصيرة وواضحة جداً. "
-            "وإذا لم تكن الإشارة واضحة، اكتب فقط: غير واضحة."
-        )
+    ".أنت أداة ترجمة داخل تطبيق إشارة وصل\n"
+    ".شاهد حركة اليد وتعبيرات الفيديو بدقة واكتب معنى الإشارة أو الإشارات فقط\n"
+    ".باللغة العربية الفصحى في كلمة واحدة أو جملة قصيرة وواضحة\n"
+    ".لا تخاطب المستخدم ولا تضف مقدمات أو ترحيباً أو شرحاً\n"
+    "وإن لم تكن الإشارة واضحة، فاكتب فقط: غير واضحة"
+)
 
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=[uploaded_file, prompt]
-        )
+    model="gemini-3.5-flash-lite",
+    contents=[uploaded_file, prompt]
+)
 
         translation_text = (response.text or "غير واضحة").strip()
         return PlainTextResponse(content=translation_text, status_code=200)
